@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — OneWayFitness</title>
+<link rel="icon" href="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/c2fd50307_logo.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .register-body { min-height: 100vh; background: var(--black); display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+  .register-card {
+    background: var(--white); border-radius: 10px; padding: 44px;
+    width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  .reg-header { text-align: center; }
+  .reg-header h1 { font-size: 28px; margin-top: 10px; }
+  .reg-header p  { color: var(--gray); font-size: 14px; margin-top: 6px; }
+  .steps-bar { display: flex; gap: 6px; margin-bottom: 6px; }
+  .steps-bar span { flex: 1; height: 3px; background: var(--gray-light); border-radius: 2px; }
+  .steps-bar span.done { background: var(--red); }
+  .step-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: .08em; }
+  .reg-step { display: none; flex-direction: column; gap: 18px; }
+  .reg-step.active { display: flex; }
+  .back-link { background: none; border: none; color: var(--gray); font-size: 13px; cursor: pointer; font-family: 'Work Sans', sans-serif; text-align: left; padding: 0; }
+  .back-link:hover { color: var(--red); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <a class="brand" href="index.html"><span class="mark">1→</span> ONEWAYFITNESS</a>
+    <div class="nav-actions">
+      <a class="btn btn-outline-white" href="login.html">Already have an account? Log in</a>
+    </div>
+  </div>
+</header>
+
+<div class="register-body">
+  <div class="register-card">
+    <div class="reg-header">
+      <img src="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/c2fd50307_logo.png"
+           alt="OneWayFitness" style="width:50px;margin:0 auto;">
+      <h1>Sign Up to Get Started</h1>
+      <p>Create your account and begin your transformation.</p>
+    </div>
+
+    <div class="steps-bar" id="stepsBar">
+      <span class="done"></span><span></span><span></span>
+    </div>
+    <div class="step-label" id="stepLabel">Step 1 of 3 — Your Info</div>
+
+    <div id="regAlert" class="alert"></div>
+
+    <!-- STEP 1: Personal info -->
+    <div class="reg-step active" id="step1">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="rfn">First Name</label>
+          <input type="text" id="rfn" placeholder="Jane">
+        </div>
+        <div class="form-group">
+          <label for="rln">Last Name</label>
+          <input type="text" id="rln" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="rem">Email Address</label>
+        <input type="email" id="rem" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label for="rph">Phone Number</label>
+        <input type="tel" id="rph" placeholder="(555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label for="rpr">Program Interest</label>
+        <select id="rpr">
+          <option value="">Select program...</option>
+          <option>1 on 1 Coaching</option>
+          <option>Home Transformation</option>
+          <option>Personal Training (South Jersey)</option>
+        </select>
+      </div>
+      <button class="btn btn-red btn-full" id="next1">Continue →</button>
+    </div>
+
+    <!-- STEP 2: Password -->
+    <div class="reg-step" id="step2">
+      <button class="back-link" id="back1">← Back</button>
+      <div class="form-group">
+        <label for="rpw">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="rpw" placeholder="Create a password">
+          <button class="pw-eye" type="button" id="eye1">👁</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="rpw2">Confirm Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="rpw2" placeholder="Repeat password">
+          <button class="pw-eye" type="button" id="eye2">👁</button>
+        </div>
+      </div>
+      <button class="btn btn-red btn-full" id="next2">Continue →</button>
+    </div>
+
+    <!-- STEP 3: Declaration -->
+    <div class="reg-step" id="step3">
+      <button class="back-link" id="back2">← Back</button>
+      <div class="consent-box">
+        <strong>Declaration of Commitment</strong><br><br>
+        I understand that participating in a fitness program involves physical exertion and may carry inherent risks. I confirm that I am physically able to participate in exercise activities and that I will consult a physician if I have any concerns about my health. I consent to receiving coaching, training, and nutritional guidance from OneWayFitness.
+        <label class="consent-check">
+          <input type="checkbox" id="rConsent">
+          <span>I Accept — Let's Build</span>
+        </label>
+      </div>
+      <button class="btn btn-red btn-full" id="submitReg">Create Account →</button>
+      <p class="auth-footer" style="text-align:center;margin-top:4px;">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (OWF.auth.current()) window.location.href = 'index.html';
+
+  let currentStep = 1;
+  const bar   = document.getElementById('stepsBar');
+  const label = document.getElementById('stepLabel');
+  const labels = ['Step 1 of 3 — Your Info', 'Step 2 of 3 — Password', 'Step 3 of 3 — Declaration'];
+
+  function goTo(n) {
+    document.getElementById('step' + currentStep).classList.remove('active');
+    currentStep = n;
+    document.getElementById('step' + currentStep).classList.add('active');
+    [...bar.children].forEach((s, i) => s.classList.toggle('done', i < n));
+    label.textContent = labels[n - 1];
+    document.getElementById('regAlert').classList.remove('show');
+  }
+
+  // Password toggles
+  ['1','2'].forEach(i => {
+    const btn = document.getElementById('eye' + i);
+    const inp = document.getElementById('rpw' + (i === '1' ? '' : '2'));
+    btn.addEventListener('click', () => {
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+    });
+  });
+
+  // Step 1 → 2
+  document.getElementById('next1').addEventListener('click', () => {
+    const fn = document.getElementById('rfn').value.trim();
+    const ln = document.getElementById('rln').value.trim();
+    const em = document.getElementById('rem').value.trim();
+    const ph = document.getElementById('rph').value.trim();
+    const pr = document.getElementById('rpr').value;
+    const a  = document.getElementById('regAlert');
+    if (!fn || !ln || !em || !ph || !pr) return OWF.ui.showAlert(a, 'Please fill in all fields.', 'error');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return OWF.ui.showAlert(a, 'Please enter a valid email.', 'error');
+    goTo(2);
+  });
+
+  // Step 2 → 3
+  document.getElementById('next2').addEventListener('click', () => {
+    const pw  = document.getElementById('rpw').value;
+    const pw2 = document.getElementById('rpw2').value;
+    const a   = document.getElementById('regAlert');
+    if (pw.length < 6) return OWF.ui.showAlert(a, 'Password must be at least 6 characters.', 'error');
+    if (pw !== pw2) return OWF.ui.showAlert(a, 'Passwords do not match.', 'error');
+    goTo(3);
+  });
+
+  // Back buttons
+  document.getElementById('back1').addEventListener('click', () => goTo(1));
+  document.getElementById('back2').addEventListener('click', () => goTo(2));
+
+  // Final submit
+  document.getElementById('submitReg').addEventListener('click', () => {
+    const a = document.getElementById('regAlert');
+    if (!document.getElementById('rConsent').checked) return OWF.ui.showAlert(a, 'Please accept the Declaration of Commitment.', 'error');
+    const res = OWF.auth.register({
+      firstName: document.getElementById('rfn').value.trim(),
+      lastName:  document.getElementById('rln').value.trim(),
+      email:     document.getElementById('rem').value.trim(),
+      phone:     document.getElementById('rph').value.trim(),
+      program:   document.getElementById('rpr').value,
+      password:  document.getElementById('rpw').value,
+    });
+    if (!res.ok) return OWF.ui.showAlert(a, res.msg, 'error');
+    OWF.store.set(OWF.auth.SESSION_KEY, res.user);
+    OWF.ui.showAlert(a, 'Account created! Redirecting…', 'success');
+    setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+  });
+});
+</script>
+</body>
+</html>

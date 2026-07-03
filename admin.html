@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — OneWayFitness</title>
+<link rel="icon" href="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/c2fd50307_logo.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .admin-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px; }
+  .admin-kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 36px; }
+  .kpi {
+    background: var(--white); border: 2px solid var(--black); border-radius: 6px;
+    padding: 20px; text-align: center;
+  }
+  .kpi .kn { font-family: 'Anton', sans-serif; font-size: 38px; color: var(--red); }
+  .kpi .kl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+  .empty-state { color: var(--gray); text-align: center; padding: 40px; border: 2px dashed var(--gray-light); border-radius: 6px; font-size: 14px; }
+  .post-form { background: var(--white); border: 2px solid var(--black); border-radius: 8px; padding: 26px; margin-bottom: 28px; }
+  .post-form h3 { font-size: 18px; margin-bottom: 16px; }
+  .post-form-fields { display: flex; flex-direction: column; gap: 14px; }
+  .stars-picker { display: flex; gap: 6px; }
+  .stars-picker button {
+    background: none; border: 2px solid var(--black); border-radius: 4px; width: 38px; height: 38px;
+    font-size: 16px; cursor: pointer; color: var(--gray);
+  }
+  .stars-picker button.on { background: var(--red); color: #fff; border-color: var(--red); }
+  @media (max-width: 700px) { .admin-kpis { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body class="admin-page">
+
+<div class="admin-header">
+  <div class="admin-nav">
+    <a class="brand" href="index.html"><span class="mark">1→</span> ONEWAYFITNESS <span style="font-size:13px;opacity:.5;font-family:'JetBrains Mono',monospace;margin-left:8px;">ADMIN</span></a>
+    <div style="display:flex;gap:10px;">
+      <a class="btn btn-outline-white" href="index.html" style="font-size:11px;padding:8px 14px;">View Site</a>
+      <button class="btn btn-red" id="logoutBtn" style="font-size:11px;padding:8px 14px;">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<div class="admin-wrap">
+
+  <!-- KPIs -->
+  <div class="admin-kpis">
+    <div class="kpi"><div class="kn" id="kLeads">0</div><div class="kl">Total Leads</div></div>
+    <div class="kpi"><div class="kn" id="kTestimonials">0</div><div class="kl">Testimonials</div></div>
+    <div class="kpi"><div class="kn" id="kPending">0</div><div class="kl">Pending Review</div></div>
+    <div class="kpi"><div class="kn" id="kUsers">0</div><div class="kl">Registered Users</div></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="admin-tabs">
+    <button class="active" onclick="switchTab('testimonials', this)">Client Submissions</button>
+    <button onclick="switchTab('leads', this)">Leads</button>
+    <button onclick="switchTab('users', this)">Users</button>
+    <button onclick="switchTab('post', this)">Post Testimonial</button>
+  </div>
+
+  <!-- Panel: Testimonials -->
+  <div class="admin-panel active" id="panel-testimonials">
+    <div id="testimonialsAdmin"></div>
+  </div>
+
+  <!-- Panel: Leads -->
+  <div class="admin-panel" id="panel-leads">
+    <div id="leadsAdmin"></div>
+  </div>
+
+  <!-- Panel: Users -->
+  <div class="admin-panel" id="panel-users">
+    <div id="usersAdmin"></div>
+  </div>
+
+  <!-- Panel: Post Testimonial -->
+  <div class="admin-panel" id="panel-post">
+    <div class="post-form">
+      <h3>Post New Testimonial</h3>
+      <div class="post-form-fields">
+        <div id="postAlert" class="alert"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Client Name</label>
+            <input type="text" id="pName" placeholder="Jane D.">
+          </div>
+          <div class="form-group">
+            <label>Program</label>
+            <select id="pProgram">
+              <option value="">Select program...</option>
+              <option>1 on 1 Coaching</option>
+              <option>Home Transformation</option>
+              <option>Personal Training (South Jersey)</option>
+              <option>Personal Training</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="stars-picker" id="starsPicker">
+            <button type="button" data-v="1">1</button>
+            <button type="button" data-v="2">2</button>
+            <button type="button" data-v="3">3</button>
+            <button type="button" data-v="4">4</button>
+            <button type="button" data-v="5" class="on">5</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Testimonial</label>
+          <textarea id="pMsg" placeholder="Write the client's testimonial..."></textarea>
+        </div>
+        <button class="btn btn-red" id="postSubmit" style="align-self:flex-start;">Post &amp; Approve →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!OWF.auth.requireAdmin()) return;
+
+  document.getElementById('logoutBtn').addEventListener('click', () => OWF.auth.logout());
+
+  function render() {
+    const allT = OWF.testimonials.getAll();
+    const leads = OWF.leads.getAll();
+    const users = OWF.auth.getUsers();
+
+    // KPIs
+    document.getElementById('kLeads').textContent        = leads.length;
+    document.getElementById('kTestimonials').textContent = allT.length;
+    document.getElementById('kPending').textContent      = allT.filter(t => !t.approved).length;
+    document.getElementById('kUsers').textContent        = users.length;
+
+    // Testimonials
+    const tc = document.getElementById('testimonialsAdmin');
+    if (allT.length === 0) {
+      tc.innerHTML = '<div class="empty-state">No client testimonials submitted yet.</div>';
+    } else {
+      tc.innerHTML = allT.map(t => `
+        <div class="submission-card">
+          <div style="flex:1;">
+            <div class="meta">${OWF.ui.escapeHtml(t.name)} · ${OWF.ui.escapeHtml(t.program||'')} · ${OWF.ui.stars(t.rating)} · <span class="status-badge ${t.approved ? 'status-approved' : 'status-pending'}">${t.approved ? 'Approved' : 'Pending Review'}</span></div>
+            <div class="body">"${OWF.ui.escapeHtml(t.message)}"</div>
+          </div>
+          <div class="sub-actions">
+            <button class="btn-approve"   onclick="doApprove(${t.id}, true)">Approve</button>
+            <button class="btn-unapprove" onclick="doApprove(${t.id}, false)">Unpublish</button>
+            <button class="btn-delete"    onclick="doDelete(${t.id})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Leads
+    const lc = document.getElementById('leadsAdmin');
+    if (leads.length === 0) {
+      lc.innerHTML = '<div class="empty-state">No leads yet.</div>';
+    } else {
+      lc.innerHTML = leads.map(l => `
+        <div class="lead-card">
+          <div class="lead-name">${OWF.ui.escapeHtml(l.firstName)} ${OWF.ui.escapeHtml(l.lastName)}</div>
+          <div class="lead-detail">📧 ${OWF.ui.escapeHtml(l.email)}</div>
+          <div class="lead-detail">📞 ${OWF.ui.escapeHtml(l.phone||'')}</div>
+          <div class="lead-detail">🏋️ ${OWF.ui.escapeHtml(l.program||'')}</div>
+          <div class="lead-detail" style="font-size:12px;color:#aaa;margin-top:4px;">${new Date(l.ts).toLocaleString()}</div>
+        </div>
+      `).join('');
+    }
+
+    // Users
+    const uc = document.getElementById('usersAdmin');
+    if (users.length === 0) {
+      uc.innerHTML = '<div class="empty-state">No registered users yet.</div>';
+    } else {
+      uc.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <thead><tr style="border-bottom:2px solid var(--black);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;">
+          <th style="padding:10px;text-align:left;">Name</th>
+          <th style="padding:10px;text-align:left;">Email</th>
+          <th style="padding:10px;text-align:left;">Program</th>
+          <th style="padding:10px;text-align:left;">Role</th>
+          <th style="padding:10px;text-align:left;">Joined</th>
+        </tr></thead>
+        <tbody>${users.map(u => `
+          <tr style="border-bottom:1px solid var(--gray-light);">
+            <td style="padding:10px;">${OWF.ui.escapeHtml(u.firstName)} ${OWF.ui.escapeHtml(u.lastName)}</td>
+            <td style="padding:10px;">${OWF.ui.escapeHtml(u.email)}</td>
+            <td style="padding:10px;">${OWF.ui.escapeHtml(u.program||'')}</td>
+            <td style="padding:10px;"><span class="status-badge ${u.role === 'admin' ? 'status-approved' : 'status-pending'}">${u.role||'client'}</span></td>
+            <td style="padding:10px;font-size:12px;color:#aaa;">${new Date(u.createdAt).toLocaleDateString()}</td>
+          </tr>
+        `).join('')}</tbody></table>`;
+    }
+  }
+
+  window.doApprove = (id, approve) => {
+    approve ? OWF.testimonials.approve(id) : OWF.testimonials.unapprove(id);
+    render();
+  };
+  window.doDelete = (id) => {
+    if (confirm('Delete this testimonial?')) { OWF.testimonials.delete(id); render(); }
+  };
+
+  // Stars picker
+  let starRating = 5;
+  const picker = document.getElementById('starsPicker');
+  picker.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    starRating = Number(btn.dataset.v);
+    [...picker.children].forEach(b => b.classList.toggle('on', Number(b.dataset.v) <= starRating));
+  });
+
+  // Post testimonial
+  document.getElementById('postSubmit').addEventListener('click', () => {
+    const name    = document.getElementById('pName').value.trim();
+    const program = document.getElementById('pProgram').value;
+    const message = document.getElementById('pMsg').value.trim();
+    const a       = document.getElementById('postAlert');
+    if (!name || !message) return OWF.ui.showAlert(a, 'Please fill in name and testimonial.', 'error');
+    OWF.testimonials.add({ name, program, rating: starRating, message });
+    // Auto-approve since admin is posting it
+    const allT = OWF.testimonials.getAll();
+    OWF.testimonials.approve(allT[0].id);
+    OWF.ui.showAlert(a, 'Testimonial posted and published!', 'success');
+    document.getElementById('pName').value = '';
+    document.getElementById('pMsg').value = '';
+    document.getElementById('pProgram').value = '';
+    render();
+  });
+
+  render();
+});
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

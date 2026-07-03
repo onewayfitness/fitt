@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneWayFitness — Elite Personal Training & Coaching</title>
+<meta name="description" content="An elite training hub for personalized coaching, home transformations, and local personal training, designed to inspire discipline and deliver results.">
+<link rel="icon" href="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/c2fd50307_logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <span class="mark">1→</span> ONEWAYFITNESS
+    </a>
+    <nav class="nav-links">
+      <a href="#programs" class="active">Programs</a>
+      <a href="#how">How It Works</a>
+      <a href="#results">Results</a>
+      <a href="#start">Start Today</a>
+      <a href="admin.html" id="navAdmin" style="display:none;">Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline-white" href="login.html" id="navLogin">Log in</a>
+      <a class="btn btn-red" href="register.html">Apply Now</a>
+      <a class="btn btn-outline-white" href="#" id="navLogout" style="display:none;">Log out</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#programs">Programs</a>
+  <a href="#how">How It Works</a>
+  <a href="#results">Results</a>
+  <a href="#start">Start Today</a>
+  <a href="admin.html" id="mNavAdmin" style="display:none;">Admin</a>
+  <a class="btn btn-outline" href="login.html" id="mNavLogin">Log in</a>
+  <a class="btn btn-red btn-full" href="register.html">Apply Now</a>
+  <a href="#" id="mNavLogout" style="display:none;" class="btn btn-outline">Log out</a>
+</div>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="eyebrow">Elite Personal Training</span>
+          <h1>Build One Way<span class="red">.</span><br>Your Way<span class="red">.</span></h1>
+          <p class="sub">It's not effort you're missing, it's guidance. Transform your body with disciplined training, strong foundations, and consistent habits that last.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-red" href="register.html">Begin Your Transformation →</a>
+            <a class="btn btn-outline-white" href="#programs">Explore Programs</a>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="images/trainer.jpg"
+               alt="OneWayFitness coach"
+               onerror="this.src='https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/8dcc95f5b_generated_4ce9790e.png'">
+          <div class="hero-badge">
+            <div class="b-title">ONE WAY</div>
+            <div class="b-sub">No. 1 Direction</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">3</div><div class="label">Programs</div></div>
+        <div class="stat"><div class="num">1:1</div><div class="label">Coaching</div></div>
+        <div class="stat"><div class="num">100%</div><div class="label">Custom Plans</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRAMS ===== -->
+  <section class="programs" id="programs">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">What We Offer</span>
+        <h2>Programs</h2>
+        <p>Three ways in. One standard of excellence. Every client gets a custom program, real coaching, and accountability.</p>
+      </div>
+      <div class="program-grid">
+
+        <!-- Program 1 -->
+        <div class="program-card">
+          <div class="program-card-img">
+            <img src="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/35ce89f22_generated_6a826b77.png"
+                 alt="Online Personal Coaching" loading="lazy">
+          </div>
+          <div class="program-card-body">
+            <span class="num">01</span>
+            <h3>Online Personal Coaching</h3>
+            <ul>
+              <li>Weekly check-ins with your personal coach</li>
+              <li>Custom training program tailored to your goals</li>
+              <li>Nutrition tracking &amp; meal guidance</li>
+              <li>Progress tracking &amp; adjustments</li>
+            </ul>
+            <a class="btn btn-red" href="register.html">Start Today →</a>
+          </div>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="program-card">
+          <div class="program-card-img">
+            <img src="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/5de1ac068_generated_59dda883.png"
+                 alt="Home Transformation" loading="lazy">
+          </div>
+          <div class="program-card-body">
+            <span class="num">02</span>
+            <h3>Home Transformation</h3>
+            <ul>
+              <li>Custom home workout program — no gym needed</li>
+              <li>Weekly check-ins &amp; accountability calls</li>
+              <li>Nutrition tracking &amp; meal planning</li>
+              <li>Progress photos &amp; body composition tracking</li>
+            </ul>
+            <a class="btn btn-red" href="register.html">Start Today →</a>
+          </div>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="program-card">
+          <div class="program-card-img">
+            <img src="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/866c9b38c_generated_7dfd131b.png"
+                 alt="Personal Training South Jersey" loading="lazy">
+          </div>
+          <div class="program-card-body">
+            <span class="num">03</span>
+            <h3>Personal Training <small style="font-size:.7em;">(South Jersey)</small></h3>
+            <ul>
+              <li>In-person training sessions with hands-on coaching</li>
+              <li>Weekly check-ins &amp; real-time form correction</li>
+              <li>Custom program design for your specific goals</li>
+              <li>Nutrition tracking &amp; dietary guidance</li>
+              <li>Access to professional gym equipment</li>
+            </ul>
+            <a class="btn btn-red" href="register.html">Start Today →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The Process</span>
+        <h2>How It Works</h2>
+        <p>Three steps from application to transformation. No guesswork — one direction, start to finish.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Apply &amp; Register</h3>
+          <p>Fill out the form, choose your program, and sign your declaration of commitment. No fluff — just getting you started.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Train Your Program</h3>
+          <p>Receive your custom plan with nutrition tracking, then train — online or in person. Coached every step of the way.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Check In &amp; Level Up</h3>
+          <p>Weekly check-ins keep your program sharp as you progress, so results never stall and momentum stays high.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WALL OF RESULTS / TESTIMONIALS ===== -->
+  <section class="results" id="results">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Client Results</span>
+        <h2>The Wall of Results</h2>
+        <p>Real feedback from real clients who committed and showed up.</p>
+      </div>
+      <div class="t-grid" id="testimonialsGrid">
+        <div class="t-empty" id="testimonialsEmpty">Loading results…</div>
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <a class="btn btn-black" href="register.html">Share Your Win →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BEFORE / AFTER ===== -->
+  <section class="transformations" id="transformations">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Transformations</span>
+        <h2>Before &amp; After</h2>
+        <p>The results speak for themselves. Build the best version of your body through disciplined training.</p>
+      </div>
+      <div class="ba-grid" id="baGrid">
+        <!-- Transformation cards loaded from trainer images -->
+        <div class="ba-card">
+          <div class="ba-imgs">
+            <div class="ba-img">
+              <img src="https://onewayfitness.online/_assets/media/604f1b1ea943d7ce34d161a037eb1806.jpg" alt="Before" loading="lazy">
+              <span class="ba-label">Before</span>
+            </div>
+            <div class="ba-img">
+              <img src="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/8dcc95f5b_generated_4ce9790e.png" alt="After" loading="lazy">
+              <span class="ba-label" style="background:#2A5234;">After</span>
+            </div>
+          </div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-imgs">
+            <div class="ba-img">
+              <img src="https://onewayfitness.online/_assets/media/5c505ba4766044c5076085ad3a5397c7.jpg" alt="Before" loading="lazy">
+              <span class="ba-label">Before</span>
+            </div>
+            <div class="ba-img">
+              <img src="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/fad7f0360_generated_image.png" alt="After" loading="lazy">
+              <span class="ba-label" style="background:#2A5234;">After</span>
+            </div>
+          </div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-imgs">
+            <div class="ba-img">
+              <img src="https://onewayfitness.online/_assets/media/ccd11e01109df8a03de98e61248a4dd0.jpg" alt="Before" loading="lazy">
+              <span class="ba-label">Before</span>
+            </div>
+            <div class="ba-img">
+              <img src="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/898058656_generated_0457d15b.png" alt="After" loading="lazy">
+              <span class="ba-label" style="background:#2A5234;">After</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BAND ===== -->
+  <section class="cta-band" id="start">
+    <div class="wrap">
+      <div class="cta-band-inner">
+        <div>
+          <h2>Ready to Start?<br>There's only One Way.</h2>
+          <p>Apply through the portal, lock in your program, and start building the best version of your body. Spots are limited each month.</p>
+        </div>
+        <div class="cta-card">
+          <a class="btn btn-red btn-full" id="payBtn" href="#" target="_blank" rel="noopener">Pay &amp; Book My Spot →</a>
+          <a class="btn btn-outline-white btn-full" href="register.html">New Client? Register First →</a>
+          <p class="stripe-note">Secure checkout via Stripe · Limited monthly spots</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / LEADS FORM ===== -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div class="contact-info">
+          <span class="eyebrow">Start Your Journey</span>
+          <h2>Fill out the form and we'll reach out to get you started.</h2>
+          <p>Whether you're in South Jersey or training online, we'll match you with the right program and get your transformation started.</p>
+          <br>
+          <img src="https://media.base44.com/images/public/6a258d842dfe202f8ef4c665/c2fd50307_logo.png"
+               alt="OneWayFitness" style="width:100px;margin-top:10px;" loading="lazy">
+        </div>
+        <div class="contact-form-box">
+          <div id="leadAlert" class="alert"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lfn">First Name</label>
+              <input type="text" id="lfn" placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label for="lln">Last Name</label>
+              <input type="text" id="lln" placeholder="Doe">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="lem">Email Address</label>
+            <input type="email" id="lem" placeholder="jane@email.com">
+          </div>
+          <div class="form-group">
+            <label for="lph">Phone Number</label>
+            <input type="tel" id="lph" placeholder="(555) 000-0000">
+          </div>
+          <div class="form-group">
+            <label for="lpr">Program Interest</label>
+            <select id="lpr">
+              <option value="">Select a program...</option>
+              <option>1 on 1 Coaching</option>
+              <option>Home Transformation</option>
+              <option>Personal Training (South Jersey)</option>
+            </select>
+          </div>
+          <div class="consent-box">
+            <strong>Declaration of Commitment</strong><br>
+            I understand that participating in a fitness program involves physical exertion and may carry inherent risks. I confirm that I am physically able to participate in exercise activities and that I will consult a physician if I have any concerns about my health. I consent to receiving coaching, training, and nutritional guidance from OneWayFitness.
+            <label class="consent-check">
+              <input type="checkbox" id="lConsent">
+              <span>I Accept — Let's Build</span>
+            </label>
+          </div>
+          <button class="btn btn-red btn-full" id="leadSubmit">Submit →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="mark">1→</span> ONEWAYFITNESS</a>
+        <p>An elite training hub for personalized coaching, home transformations, and local personal training.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <a href="#programs">Online Coaching</a>
+        <a href="#programs">Home Transformation</a>
+        <a href="#programs">Personal Training</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="login.html">Log In</a>
+        <a href="register.html">Register</a>
+        <a href="forgot-password.html">Forgot Password</a>
+      </div>
+      <div class="footer-col">
+        <h4>More</h4>
+        <a href="#results">Wall of Results</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html" id="footerAdmin" style="display:none;">Admin</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 OneWayFitness. All rights reserved.</span>
+      <span>Built for clients who show up.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Admin footer link
+  if (OWF.auth.isAdmin()) {
+    const fl = document.getElementById('footerAdmin');
+    if (fl) fl.style.display = '';
+  }
+
+  // Sync mobile menu auth
+  const u = OWF.auth.current();
+  if (u) {
+    const mLogin = document.getElementById('mNavLogin');
+    const mLogout = document.getElementById('mNavLogout');
+    const mAdmin = document.getElementById('mNavAdmin');
+    if (mLogin)  mLogin.style.display = 'none';
+    if (mLogout) {
+      mLogout.style.display = '';
+      mLogout.addEventListener('click', e => { e.preventDefault(); OWF.auth.logout(); });
+    }
+    if (mAdmin && OWF.auth.isAdmin()) mAdmin.style.display = '';
+  }
+
+  // Payment link
+  const STRIPE = 'https://buy.stripe.com/REPLACE_WITH_YOUR_LINK';
+  const payBtn = document.getElementById('payBtn');
+  payBtn.href = STRIPE;
+  if (STRIPE.includes('REPLACE_WITH_YOUR_LINK')) {
+    payBtn.addEventListener('click', e => {
+      e.preventDefault();
+      alert('Payment link coming soon. Register now and we\'ll send payment details.');
+    });
+  }
+
+  // Load testimonials
+  const grid  = document.getElementById('testimonialsGrid');
+  const empty = document.getElementById('testimonialsEmpty');
+  const items = OWF.testimonials.approved();
+  if (items.length === 0) {
+    empty.textContent = 'Transformations coming soon. Be the first to share your results.';
+  } else {
+    empty.remove();
+    grid.innerHTML = items.slice(0, 6).map(t => `
+      <div class="t-card">
+        <div class="stars">${OWF.ui.stars(t.rating)}</div>
+        <p class="quote">"${OWF.ui.escapeHtml(t.message)}"</p>
+        <div class="who">${OWF.ui.escapeHtml(t.name)}${t.program ? ' · ' + OWF.ui.escapeHtml(t.program) : ''}</div>
+      </div>
+    `).join('');
+  }
+
+  // Lead form
+  document.getElementById('leadSubmit').addEventListener('click', () => {
+    const fn  = document.getElementById('lfn').value.trim();
+    const ln  = document.getElementById('lln').value.trim();
+    const em  = document.getElementById('lem').value.trim();
+    const ph  = document.getElementById('lph').value.trim();
+    const pr  = document.getElementById('lpr').value;
+    const ok  = document.getElementById('lConsent').checked;
+    const alert = document.getElementById('leadAlert');
+
+    if (!fn || !ln || !em || !ph || !pr) {
+      return OWF.ui.showAlert(alert, 'Please fill in all fields.', 'error');
+    }
+    if (!ok) {
+      return OWF.ui.showAlert(alert, 'Please accept the Declaration of Commitment.', 'error');
+    }
+    OWF.leads.add({ firstName: fn, lastName: ln, email: em, phone: ph, program: pr });
+    OWF.ui.showAlert(alert, "We'll be in touch soon. Your transformation starts now.", 'success');
+    document.getElementById('lfn').value = '';
+    document.getElementById('lln').value = '';
+    document.getElementById('lem').value = '';
+    document.getElementById('lph').value = '';
+    document.getElementById('lpr').value = '';
+    document.getElementById('lConsent').checked = false;
+  });
+});
+</script>
+</body>
+</html>
